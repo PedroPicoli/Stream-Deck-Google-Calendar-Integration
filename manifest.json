@@ -1,0 +1,45 @@
+{
+  "Actions": [
+    {
+      "Icon": "static/img/icon.png",
+      "Name": "Google Calendar",
+      "States": [
+        {
+          "TitleAlignment": "bottom",
+          "FontFamily": "Arial",
+          "Image": "static/img/icon.png",
+          "Title": ""
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Show Google Calendar events and tasks",
+      "UUID": "com.picoli.streamdock.googlecalendar.action1",
+      "PropertyInspectorPath": "propertyInspector/action1/index.html"
+    }
+  ],
+  "PUUID": "com.picoli.streamdock.googlecalendar",
+  "SDKVersion": 1,
+  "Author": "Pedro Picoli",
+  "Name": "Google Calendar",
+  "Icon": "static/img/icon.png",
+  "CodePath": "plugin/index.html",
+  "Description": "Integration with Google Calendar and Tasks to show daily counts.",
+  "Category": "Productivity",
+  "CategoryIcon": "static/img/cate.png",
+  "Version": "1.0.0",
+  "URL": "https://github.com/pedro",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

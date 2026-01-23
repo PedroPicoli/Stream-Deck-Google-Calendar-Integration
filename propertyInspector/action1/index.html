@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Google Calendar Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1e1e1e;
+            color: #e0e0e0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-size: 13px;
+            padding: 16px;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #888;
+            margin-bottom: 12px;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .field-label {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            background: #2a2a2a;
+            border: 1px solid #3a3a3a;
+            border-radius: 6px;
+            color: #e0e0e0;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #4a9eff;
+            background: #2d2d2d;
+        }
+
+        textarea {
+            resize: none;
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #4a9eff 0%, #3b82f6 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .status {
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .status.success {
+            background: #10b98133;
+            color: #34d399;
+            border: 1px solid #10b981;
+        }
+
+        .status.error {
+            background: #ef444433;
+            color: #f87171;
+            border: 1px solid #ef4444;
+        }
+
+        .status.warning {
+            background: #f59e0b33;
+            color: #fbbf24;
+            border: 1px solid #f59e0b;
+        }
+
+        .status.info {
+            background: #3b82f633;
+            color: #60a5fa;
+            border: 1px solid #3b82f6;
+        }
+
+        .hint {
+            font-size: 10px;
+            color: #666;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        .divider {
+            height: 1px;
+            background: #333;
+            margin: 20px 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .connected-info {
+            background: #10b98122;
+            border: 1px solid #10b981;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .connected-info .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .connected-info .text {
+            color: #34d399;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- CONNECTED STATE -->
+    <div id="connectedState" class="hidden">
+        <div class="section">
+            <div class="section-title">✅ Status</div>
+            <div class="connected-info">
+                <div class="icon">🔗</div>
+                <div class="text">Connected to Google</div>
+                <button id="btnLogout" class="btn-danger">Logout</button>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section">
+            <div class="section-title">⚙️ Settings</div>
+            <div class="field">
+                <label class="field-label">Refresh Interval</label>
+                <select id="refreshRateConnected">
+                    <option value="10">Instant (10 seconds)</option>
+                    <option value="60">1 Minute</option>
+                    <option value="300">5 Minutes</option>
+                    <option value="900">15 Minutes</option>
+                    <option value="1800">30 Minutes</option>
+                    <option value="3600">60 Minutes</option>
+                </select>
+            </div>
+            <div class="field">
+                <label class="field-label">
+                    <input type="checkbox" id="enableAlertsConnected" style="margin-right: 8px;">
+                    Enable Event Alerts (Pulsing Animation)
+                </label>
+                <div class="hint">Pulses for 5 minutes when event/task starts</div>
+            </div>
+            <div class="field">
+                <label class="field-label">
+                    <input type="checkbox" id="enableSoundConnected" style="margin-right: 8px;">
+                    Enable Alert Sound
+                </label>
+                <div class="hint">Plays sound once when event/task starts</div>
+            </div>
+            <div class="field">
+                <label class="field-label">Alert Volume: <span id="volumeValueConnected">50</span>%</label>
+                <input type="range" id="soundVolumeConnected" min="0" max="100" value="50" style="width: 100%;">
+            </div>
+            <div class="field">
+                <button id="btnPreviewSoundConnected" class="btn-secondary">Preview Sound</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DISCONNECTED STATE -->
+    <div id="disconnectedState">
+        <div class="section">
+            <div class="section-title">🔐 Authentication</div>
+
+            <div class="field">
+                <label class="field-label">Client ID</label>
+                <input type="text" id="clientId" placeholder="Paste your Google Client ID">
+            </div>
+
+            <div class="field">
+                <label class="field-label">Client Secret</label>
+                <input type="password" id="clientSecret" placeholder="Paste your Client Secret">
+            </div>
+
+            <div class="field">
+                <button id="btnAuth">Generate Login Link</button>
+            </div>
+
+            <div id="urlContainer" class="hidden">
+                <div class="field">
+                    <label class="field-label">Login URL</label>
+                    <textarea id="loginUrl" readonly rows="3"></textarea>
+                    <div class="hint">Copy this URL and open it in Chrome/Edge</div>
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="field-label">Authorization Code</label>
+                <input type="text" id="authCode" placeholder="Paste the code from the URL after login">
+                <div class="hint">Look for "code=" in the browser address bar</div>
+            </div>
+
+            <div class="field">
+                <button id="btnConnect" class="btn-secondary">Connect Plugin</button>
+            </div>
+
+            <div id="statusMsg" class="status info">Waiting for setup...</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section">
+            <div class="section-title">⚙️ Settings</div>
+            <div class="field">
+                <label class="field-label">Refresh Interval</label>
+                <select id="refreshRate">
+                    <option value="10">Instant (10 seconds)</option>
+                    <option value="60">1 Minute</option>
+                    <option value="300">5 Minutes</option>
+                    <option value="900">15 Minutes</option>
+                    <option value="1800">30 Minutes</option>
+                    <option value="3600">60 Minutes</option>
+                </select>
+            </div>
+            <div class="field">
+                <label class="field-label">
+                    <input type="checkbox" id="enableAlerts" style="margin-right: 8px;">
+                    Enable Event Alerts (Pulsing Animation)
+                </label>
+                <div class="hint">Pulses for 5 minutes when event/task starts</div>
+            </div>
+            <div class="field">
+                <label class="field-label">
+                    <input type="checkbox" id="enableSound" style="margin-right: 8px;">
+                    Enable Alert Sound
+                </label>
+                <div class="hint">Plays sound once when event/task starts</div>
+            </div>
+            <div class="field">
+                <label class="field-label">Alert Volume: <span id="volumeValue">50</span>%</label>
+                <input type="range" id="soundVolume" min="0" max="100" value="50" style="width: 100%;">
+            </div>
+            <div class="field">
+                <button id="btnPreviewSound" class="btn-secondary">Preview Sound</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../static/action.js"></script>
+    <script src="index.js"></script>
+</body>
+
+</html>
