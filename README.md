@@ -30,9 +30,9 @@ To use this plugin, you need your own Google Cloud Client ID and Secret.
 
 ## Installation
 1. Download the latest release.
-2. Unzip the folder into your StreamDeck plugins directory:
+2. Unzip the folder into your StreamDock plugins directory:
    - **Windows**: `%AppData%\HotSpot\StreamDock\plugins\`
-3. Restart StreamDeck.
+3. Restart StreamDock.
 
 ## Configuration
 1. Drag the "Google Calendar" action to a button.
